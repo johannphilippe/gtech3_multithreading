@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cours Multithreading</title>
+<style>
+  body { max-width: 980px; margin: 2rem auto; padding: 0 1.2rem; font: 16px/1.6 -apple-system, "Segoe UI", system-ui, sans-serif; color: #1f2328; }
+  h1 { border-bottom: 2px solid #d0d7de; padding-bottom: .3rem; }
+  table { border-collapse: collapse; margin: 1.5rem 0; width: 100%; }
+  th, td { border: 1px solid #d0d7de; padding: .6rem .8rem; text-align: left; vertical-align: top; }
+  th { background: #f6f8fa; }
+  a { color: #0969da; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  blockquote { margin: 1rem 0; padding: .5rem 1rem; border-left: 4px solid #0969da; background: #f0f6ff; }
+  .chapnum { font-weight: 600; white-space: nowrap; }
+  @media (max-width: 600px) { .chapnum { white-space: normal; } }
+</style>
+</head>
+<body>
+
+<h1>Cours Multithreading</h1>
+
+<blockquote>
+Bachelor 3 GTECH (spécialité moteur), Gaming Campus. Théorie de la concurrence → threads Win32 et STL → verrous →
+atomiques et lock-free → files SPSC / SPMC → job system d'un moteur de jeu.
+</blockquote>
+
+<table>
+  <tr><th>Chapitre</th><th>Sujet</th></tr>
+  <tr>
+    <td class="chapnum"><a href="1_Theorie.html">1. Théorie</a></td>
+    <td>Histoire (Dekker, Dijkstra, Peterson, Lamport), matériel (SMT, caches, MESI), OS et ordonnanceur, concurrence vs parallélisme, Amdahl et Gustafson, familles de bugs, modèle mémoire, garanties de progression</td>
+  </tr>
+  <tr>
+    <td class="chapnum"><a href="2_Threads.html">2. Créer des threads</a></td>
+    <td>Win32 (CreateThread, attente, TLS, priorité), std::thread, std::jthread et stop_token, std::async / future / promise, thread_local</td>
+  </tr>
+  <tr>
+    <td class="chapnum"><a href="3_Verrous.html">3. Verrous</a></td>
+    <td>std::mutex et gardes RAII, shared_mutex, CRITICAL_SECTION, SRWLOCK, variables de condition, events, sémaphores, latch, barrier, interblocages, exercice SafeQueue</td>
+  </tr>
+  <tr>
+    <td class="chapnum"><a href="4_Atomiques.html">4. Atomiques et lock-free</a></td>
+    <td>std::atomic, Interlocked, CAS, ordres mémoire, spinlocks, atomic::wait, false sharing, pile de Treiber, ABA, récupération mémoire</td>
+  </tr>
+  <tr>
+    <td class="chapnum"><a href="5_SPSC_SPMC.html">5. Files SPSC / SPMC</a></td>
+    <td>Ring buffer, file SPSC lock-free pas à pas, triple buffer, file SPMC (Vyukov), deque de vol de travail (Chase-Lev), tester une structure concurrente</td>
+  </tr>
+  <tr>
+    <td class="chapnum"><a href="6_Moteur.html">6. Le moteur</a></td>
+    <td>Architectures de threads, job system et dépendances, fibres (Naughty Dog), coroutines, algorithmes parallèles, temps réel, outils de débogage et de profilage</td>
+  </tr>
+</table>
+
+<p><a href="https://github.com/johannphilippe/gtech3_multithreading/tree/master/cours/code">Code des démonstrations</a> ·
+<a href="https://github.com/johannphilippe/gtech3_multithreading">Dépôt du cours sur GitHub</a></p>
+
+</body>
+</html>
